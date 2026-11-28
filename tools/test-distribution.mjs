@@ -25,7 +25,7 @@ for (const version of ["TODO", "1.0", "1.0.0.-1", "1.0.0.65536", "1.0.0.1.0", "1
 }
 assert.deepEqual(publishedMicrosoftStoreRelease, {
   url: "https://apps.microsoft.com/detail/9N9W449D59G7",
-  productVersion: "1.0.0.3",
+  productVersion: "1.1.0",
 });
 assert.deepEqual(
   getMicrosoftStoreRelease(publishedMicrosoftStoreRelease.url, publishedMicrosoftStoreRelease.productVersion),

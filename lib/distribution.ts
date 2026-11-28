@@ -1,7 +1,7 @@
-/** First published Store release; independent of the portable release. */
+/** Current published Store release; independent of the portable release. */
 export const publishedMicrosoftStoreRelease = {
   url: "https://apps.microsoft.com/detail/9N9W449D59G7",
-  productVersion: "1.0.0.3",
+  productVersion: "1.1.0",
 } as const;
 
 /** Accept only a canonical Microsoft Store product page. */
