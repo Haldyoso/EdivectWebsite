@@ -69,10 +69,6 @@ export function DownloadCta({ copy, lang }: { copy: Copy; lang: Lang }) {
                 {cta.checksumLabel}
                 <code>{sha256}</code>
               </p>
-              <p className="text-[14px]">
-                {cta.checksumHint}{" "}
-                <code>{"Get-FileHash .\\" + downloadUrl.split("/").pop() + " -Algorithm SHA256"}</code>
-              </p>
               <p className="dl-scan">
                 <ShieldCheck aria-hidden="true" />
                 <a className="link" href={virusTotalUrl} target="_blank" rel="noopener noreferrer">

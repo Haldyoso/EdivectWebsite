@@ -404,7 +404,6 @@ export const en: Copy = {
     versionLabel: "Version",
     checksumLabel: "SHA-256",
     checksumPending: "SHA-256 published with the release",
-    checksumHint: "Unsigned EXE: Windows may say unknown publisher. Before running it, check that PowerShell prints the same value:",
     scanReport: "Scan report on VirusTotal",
   },
   maker: {

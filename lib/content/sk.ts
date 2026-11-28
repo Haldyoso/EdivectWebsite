@@ -405,7 +405,6 @@ export const sk: Copy = {
     versionLabel: "Verzia",
     checksumLabel: "SHA-256",
     checksumPending: "SHA-256 sa zverejní spolu s vydaním",
-    checksumHint: "EXE nie je podpísaný, Windows môže hlásiť neznámeho vydavateľa. Pred spustením overte, že PowerShell vypíše rovnakú hodnotu:",
     scanReport: "Antivírusová kontrola na VirusTotal",
   },
   maker: {
