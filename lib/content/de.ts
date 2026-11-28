@@ -405,6 +405,7 @@ export const de: Copy = {
     versionLabel: "Version",
     checksumLabel: "SHA-256",
     checksumPending: "SHA-256 wird mit dem Release veröffentlicht",
+    checksumHint: "Die EXE ist nicht signiert, Windows kann einen unbekannten Herausgeber melden. Prüfen Sie vor dem Start, dass PowerShell denselben Wert ausgibt:",
     scanReport: "Virenscan-Bericht auf VirusTotal",
   },
   maker: {

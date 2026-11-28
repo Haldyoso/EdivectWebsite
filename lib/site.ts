@@ -22,8 +22,8 @@ import { getMicrosoftStoreRelease, publishedMicrosoftStoreRelease } from "./dist
 
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/EdivectWebsite";
 
-const publicAssetPath = "/downloads/Edivect-v1.0.0.exe";
-const releaseDownloadUrl = "https://downloads.edivect.com/Edivect-v1.0.0.exe";
+const publicAssetPath = "/downloads/Edivect-v1.1.0.exe";
+const releaseDownloadUrl = "https://downloads.edivect.com/Edivect-v1.1.0.exe";
 
 export const site = {
   name: "Edivect",
@@ -60,10 +60,10 @@ export const site = {
   },
   // Portable metadata deliberately stays independent of the Store product version.
   release: {
-    version: "1.0.0",
-    size: "72.7 MB",
-    sizeBytes: 76274395,
-    sha256: "1E9E57FEC86834CF87CA5E1E805F78BAA6B792B5781AA632F97F291263A25FCB",
+    version: "1.1.0",
+    size: "76.0 MB",
+    sizeBytes: 79679799,
+    sha256: "5B24DF89B4003769F256B9E2A1BBAED57998A89255A1EAB69DE2000498A843BB",
     assetPath: publicAssetPath,
     downloadUrl: releaseDownloadUrl,
   },

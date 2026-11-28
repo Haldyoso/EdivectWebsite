@@ -75,7 +75,7 @@ migration, and security/analytics guidance.
 ## Microsoft Store and portable downloads
 
 The download section has separate Store and portable cards in all three languages.
-Portable remains **1.0.0**, with its existing download URL, size and SHA-256.
+Portable is **1.1.0** (`https://downloads.edivect.com/Edivect-v1.1.0.exe`), with its size and SHA-256 in `lib/site.ts`.
 The Store card links to the published [Edivect product page](https://apps.microsoft.com/detail/9N9W449D59G7)
 and shows application version **1.0.0.3** (MSIX **1.0.3.0**). These public defaults
 live in `lib/distribution.ts`, so both Cloudflare and GitHub Pages builds enable

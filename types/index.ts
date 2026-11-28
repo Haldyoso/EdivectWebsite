@@ -243,6 +243,8 @@ export interface Copy {
     checksumLabel: string;
     /** Shown in place of the checksum until a real release exists. */
     checksumPending: string;
+    /** Unsigned EXE note shown before the Get-FileHash command. */
+    checksumHint: string;
     /** Link text for the VirusTotal report of the portable EXE. */
     scanReport: string;
   };
