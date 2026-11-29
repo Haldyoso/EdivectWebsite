@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { extname, join, normalize, resolve } from "node:path";
+import { extname, join, normalize, relative, resolve } from "node:path";
 
 const outputRoot = resolve("out");
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/EdivectWebsite";
@@ -17,7 +17,11 @@ function walk(directory) {
   });
 }
 
-const htmlFiles = walk(outputRoot).filter((file) => extname(file) === ".html");
+// sample/ holds standalone pages exported by Edivect (e.g. an HTML comparison report);
+// their in-page anchors and data: images are not site links.
+const htmlFiles = walk(outputRoot).filter(
+  (file) => extname(file) === ".html" && !relative(outputRoot, file).replaceAll("\\", "/").startsWith("sample/"),
+);
 const idsByFile = new Map();
 const failures = [];
 const external = new Set();
