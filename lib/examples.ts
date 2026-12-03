@@ -83,8 +83,8 @@ export const channels: Channel[] = [
   {
     id: "youtube",
     name: "YouTube",
-    handle: "Edivect",
-    url: undefined,
+    handle: "@edivect",
+    url: "https://www.youtube.com/@edivect",
     primary: true,
     text: {
       en: "A short every day, a compilation every Sunday",
