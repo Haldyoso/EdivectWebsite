@@ -47,6 +47,10 @@ export function privacyPath(lang: Lang): string {
   return lang === defaultLang ? "/privacy" : `/${lang}/privacy`;
 }
 
+export function examplesPath(lang: Lang): string {
+  return lang === defaultLang ? "/examples" : `/${lang}/examples`;
+}
+
 export function termsPath(lang: Lang): string {
   return lang === defaultLang ? "/terms" : `/${lang}/terms`;
 }

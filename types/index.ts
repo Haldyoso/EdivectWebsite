@@ -376,4 +376,5 @@ export type FooterLinkId =
   | "issues"
   | "contact"
   | "support"
-  | "licensing";
+  | "licensing"
+  | "examples";

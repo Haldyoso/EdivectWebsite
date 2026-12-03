@@ -217,6 +217,24 @@ The order follows the page's argument (`components/layout/landing.tsx`):
       50% to 110% by dragging the orange handle or with the arrow keys.
     - The blurb, two link columns, and the legal line.
 
+## Examples page
+
+`/examples` (`/sk/examples`, `/de/examples`; `components/layout/examples-page.tsx`,
+`components/examples/`, styles in `app/examples.css`, data in `lib/examples.ts`):
+
+- Hero: title, intro and the series' channels (YouTube primary with a blue inner
+  edge, LinkedIn, Instagram, TikTok; a channel without a URL is hidden). Beside it
+  the latest episode as a dark `.slab` sheet held in the `.sel` selection chrome.
+- Archive: sticky bar with search, sort and topic chips (only topics that have an
+  episode), then paper cards (3:4 video frame, Nº, topic, date, title, `.smpj`
+  download, watch icons). Two columns on phones.
+- Weekly compilations: a dark band with a snap scroller, hidden while empty.
+- Sample files: stories told as input → Edivect feature → result (schematic SVG
+  previews, never fake screenshots), then a collapsed "All files" list by format.
+
+An episode is added only after its video is public; files live in
+`public/examples/geometry/`. The footer links the page under Resources.
+
 ## Motion
 
 - **Load:** the hero sheets settle into their tilt, moving 16px with no fade and

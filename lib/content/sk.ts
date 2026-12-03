@@ -439,6 +439,7 @@ export const sk: Copy = {
       issues: "Nahlásiť chybu",
       contact: "Napíšte nám",
       support: "Podpora",
+      examples: "Príklady a výkresy",
       licensing: "Licencie pre firmy",
     },
     legal: "© 2026 Edivect.",

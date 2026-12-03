@@ -438,6 +438,7 @@ export const en: Copy = {
       issues: "Report an issue",
       contact: "Email us",
       support: "Support",
+      examples: "Examples & drawings",
       licensing: "Licensing for companies",
     },
     legal: "© 2026 Edivect.",

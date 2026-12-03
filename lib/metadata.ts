@@ -4,12 +4,14 @@ import { getCopy } from "@/lib/content";
 import {
   absoluteUrl,
   changelogPath,
+  examplesPath,
   homePath,
   langs,
   privacyPath,
   termsPath,
   type Lang,
 } from "@/lib/i18n";
+import { getExamplesCopy } from "@/lib/examples";
 import { getLegalCopy, type LegalPageKind } from "@/lib/legal";
 import { site } from "@/lib/site";
 
@@ -131,6 +133,39 @@ export function legalMetadata(kind: LegalPageKind, lang: Lang): Metadata {
     alternates: {
       canonical: url,
       languages: languageAlternates(pathFor),
+    },
+    openGraph: {
+      type: "website",
+      url,
+      siteName: site.name,
+      title,
+      description: copy.description,
+      locale: OG_LOCALES[lang],
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: copy.description,
+      images: [image],
+    },
+    robots: { index: true, follow: true },
+  };
+}
+
+export function examplesMetadata(lang: Lang): Metadata {
+  const copy = getExamplesCopy(lang);
+  const url = absoluteUrl(site.url, examplesPath(lang));
+  const title = `${copy.title} · ${site.name}`;
+  const image = { url: OG_IMAGES[lang], width: 1200, height: 630, alt: title };
+
+  return {
+    metadataBase: new URL(site.url),
+    title: copy.title,
+    description: copy.description,
+    alternates: {
+      canonical: url,
+      languages: languageAlternates(examplesPath),
     },
     openGraph: {
       type: "website",

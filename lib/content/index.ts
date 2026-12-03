@@ -4,6 +4,7 @@
  * English-only. Server-side and pure, so each page pays for it once at build.
  */
 import {
+  examplesPath,
   homePath,
   privacyPath,
   termsPath,
@@ -153,6 +154,7 @@ function buildFooterColumns(lang: Lang, copy: Copy): FooterColumn[] {
     {
       title: copy.footer.columns.resources,
       links: [
+        { label: l.examples, href: examplesPath(lang) },
         { label: l.faq, href: `${home}#faq` },
         { label: l.shortcuts, href: `${home}#shortcuts` },
         { label: l.privacy, href: privacyPath(lang) },
