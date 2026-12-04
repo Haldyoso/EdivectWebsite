@@ -65,6 +65,22 @@ export const episodes: Episode[] = [
       de: "Jede Zahnflanke ist eine Evolvente – das Ende eines straff abgewickelten Fadens –, deshalb berühren sich die Zähne immer auf einer Geraden unter 20°.",
     },
   },
+  {
+    n: 2,
+    title: "The shape that drills square holes",
+    category: "curves",
+    date: "2026-12-03",
+    stem: "edivect-geometry-02-reuleaux-triangle",
+    kb: 97,
+    youtube: "https://www.youtube.com/shorts/dDJNkmKFrNo",
+    instagram: "https://www.instagram.com/p/DgfzAMvxo8y/",
+    tiktok: "https://www.tiktok.com/@edivect/video/7715151852290968834",
+    summary: {
+      en: "The Reuleaux triangle has the same width in every direction, so it turns inside a square while touching all four sides – one corner sweeps almost the whole square.",
+      sk: "Reuleauxov trojuholník má rovnakú šírku v každom smere, preto sa otáča v štvorci a dotýka sa všetkých štyroch strán – jeden roh opíše takmer celý štvorec.",
+      de: "Das Reuleaux-Dreieck hat in jeder Richtung dieselbe Breite, dreht sich deshalb im Quadrat und berührt alle vier Seiten – eine Ecke überstreicht fast das ganze Quadrat.",
+    },
+  },
 ];
 
 export type ChannelId = "youtube" | "linkedin" | "instagram" | "tiktok";
