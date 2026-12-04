@@ -2,16 +2,14 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { SkipLink } from "@/components/layout/skip-link";
 import { Benefits } from "@/components/sections/benefits";
-import { ComparisonTable } from "@/components/sections/comparison-table";
 import { DownloadCta } from "@/components/sections/download-cta";
 import { Faq } from "@/components/sections/faq";
-import { FeatureGrid } from "@/components/sections/feature-grid";
 import { FeatureShowcase } from "@/components/sections/feature-showcase";
+import { GeometryStrip } from "@/components/sections/geometry-strip";
 import { Hero } from "@/components/sections/hero";
-import { HowItWorks } from "@/components/sections/how-it-works";
-import { Shortcuts } from "@/components/sections/shortcuts";
 import { getContent } from "@/lib/content";
-import { homePath, langs, type Lang } from "@/lib/i18n";
+import { homeShowcaseIds } from "@/lib/content/shared";
+import { featuresPath, homePath, langs, type Lang } from "@/lib/i18n";
 import { faqPageJsonLd, softwareApplicationJsonLd } from "@/lib/structured-data";
 
 /**
@@ -19,9 +17,9 @@ import { faqPageJsonLd, softwareApplicationJsonLd } from "@/lib/structured-data"
  * in the Lang they hand it, so a section added here appears in every language
  * or in none — there is no per-language page to forget.
  *
- * Order follows the argument: the claim and its live proof, why it matters,
- * what each capability does, how a session runs, the whole toolkit, how it
- * compares, the keys, the questions, and the download.
+ * Short on purpose: the claim and its live proof, why it matters in one band,
+ * the three strongest capabilities, Edivect Geometry, the questions and the
+ * download. The whole toolkit, the comparison and the keys live on /features.
  */
 export function Landing({ lang }: { lang: Lang }) {
   const content = getContent(lang);
@@ -42,14 +40,12 @@ export function Landing({ lang }: { lang: Lang }) {
         <Benefits benefits={content.benefits} label={copy.ui.benefitsLabel} />
         <FeatureShowcase
           heading={copy.showcase.heading}
-          features={content.showcase}
+          features={content.showcase.filter((f) => homeShowcaseIds.includes(f.id))}
           lang={lang}
           sampleLabel={copy.demo.sampleLabel}
+          more={{ label: copy.featuresPage.more, href: featuresPath(lang) }}
         />
-        <HowItWorks heading={copy.howItWorks.heading} steps={content.steps} />
-        <FeatureGrid heading={copy.featureGrid.heading} features={content.gridFeatures} />
-        <ComparisonTable copy={copy} rows={content.compareRows} />
-        <Shortcuts heading={copy.shortcuts.heading} shortcuts={content.shortcuts} />
+        <GeometryStrip lang={lang} />
         <Faq heading={copy.faq.heading} faqs={content.faqs} />
         <DownloadCta copy={copy} lang={lang} />
       </main>
@@ -69,7 +65,7 @@ export function Landing({ lang }: { lang: Lang }) {
        */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(lang)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(lang, content.faqs)) }}
       />
     </div>
   );

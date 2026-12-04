@@ -33,6 +33,7 @@ import type {
   BenefitId,
   CompareCell,
   CompareRowId,
+  FaqId,
   GalleryId,
   GridId,
   NavId,
@@ -41,14 +42,13 @@ import type {
   StepId,
 } from "@/types";
 
-export const navIds: NavId[] = ["features", "how", "compare", "faq"];
+export const navIds: NavId[] = ["features", "examples", "faq"];
 
-export const navAnchors: Record<NavId, string> = {
-  features: "#features",
-  how: "#how",
-  compare: "#compare",
-  faq: "#faq",
-};
+/** The home page shows the three strongest; /features shows all five. */
+export const homeShowcaseIds: ShowcaseId[] = ["editable-objects", "cad-measurement", "qa-stamps"];
+
+/** Home page questions; the rest sit on /features under "Technical questions". */
+export const homeFaqIds: FaqId[] = ["install", "editable", "internet", "reopen", "company"];
 
 export const benefitIds: BenefitId[] = ["speed", "editable", "private", "cad"];
 

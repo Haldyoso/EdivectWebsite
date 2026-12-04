@@ -5,6 +5,7 @@
  */
 import {
   examplesPath,
+  featuresPath,
   homePath,
   privacyPath,
   termsPath,
@@ -25,7 +26,7 @@ import {
   gridIcons,
   gridIds,
   heroImage,
-  navAnchors,
+  homeFaqIds,
   navIds,
   shortcutIds,
   shortcutKeys,
@@ -38,6 +39,7 @@ import type {
   CompareRow,
   Copy,
   Faq,
+  FaqId,
   FooterColumn,
   GalleryItem,
   GridFeature,
@@ -67,7 +69,10 @@ export interface SiteContent {
   compareRows: CompareRow[];
   gallery: GalleryItem[];
   shortcuts: Shortcut[];
+  /** The questions on the home page. */
   faqs: Faq[];
+  /** The rest, shown on /features. */
+  techFaqs: Faq[];
   footerColumns: FooterColumn[];
 }
 
@@ -77,7 +82,16 @@ export function getContent(lang: Lang): SiteContent {
   return {
     copy,
 
-    nav: navIds.map((id) => ({ label: copy.nav[id], href: navAnchors[id] })),
+    // Full paths, not bare anchors: the bar shows them on every page.
+    nav: navIds.map((id) => ({
+      label: copy.nav[id],
+      href:
+        id === "features"
+          ? featuresPath(lang)
+          : id === "examples"
+            ? examplesPath(lang)
+            : `${homePath(lang)}#faq`,
+    })),
 
     hero: {
       screenshot: { src: heroImage, alt: copy.hero.screenshotAlt },
@@ -129,9 +143,10 @@ export function getContent(lang: Lang): SiteContent {
       keys: shortcutKeys[id],
     })),
 
-    faqs: (Object.keys(copy.faq.items) as Array<keyof Copy["faq"]["items"]>).map(
-      (id) => copy.faq.items[id],
-    ),
+    faqs: homeFaqIds.map((id) => copy.faq.items[id]),
+    techFaqs: (Object.keys(copy.faq.items) as FaqId[])
+      .filter((id) => !homeFaqIds.includes(id))
+      .map((id) => copy.faq.items[id]),
 
     footerColumns: buildFooterColumns(lang, copy),
   };
@@ -140,14 +155,14 @@ export function getContent(lang: Lang): SiteContent {
 function buildFooterColumns(lang: Lang, copy: Copy): FooterColumn[] {
   const l = copy.footer.links;
   const home = homePath(lang);
+  const features = featuresPath(lang);
 
   return [
     {
       title: copy.footer.columns.product,
       links: [
-        { label: l.features, href: `${home}#features` },
-        { label: l.how, href: `${home}#how` },
-        { label: l.compare, href: `${home}#compare` },
+        { label: l.features, href: features },
+        { label: l.compare, href: `${features}#compare` },
         { label: l.download, href: `${home}#download` },
       ],
     },
@@ -156,7 +171,7 @@ function buildFooterColumns(lang: Lang, copy: Copy): FooterColumn[] {
       links: [
         { label: l.examples, href: examplesPath(lang) },
         { label: l.faq, href: `${home}#faq` },
-        { label: l.shortcuts, href: `${home}#shortcuts` },
+        { label: l.shortcuts, href: `${features}#shortcuts` },
         { label: l.privacy, href: privacyPath(lang) },
         { label: l.terms, href: termsPath(lang) },
       ],

@@ -218,6 +218,89 @@
 }
 .xs-cta h2 { font-size: clamp(22px, 2.4vw, 30px); }
 
+/* ------------------------------------------- home page: Edivect Geometry */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
+.features-hero { padding-top: clamp(112px, 12vw, 150px); }
+.features-more { margin-top: clamp(40px, 5vw, 64px); }
+
+.geo {
+  margin-top: var(--section-gap);
+  padding: clamp(56px, 7vw, 88px) 0;
+  scroll-margin-top: 72px;
+}
+.geo-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  align-items: end;
+  justify-content: space-between;
+}
+.geo-over { margin-bottom: 12px; font-size: 14px; font-weight: 600; color: #aec8fb; }
+.geo-text { margin-top: 16px; max-width: 40em; color: #a6adbd; line-height: 1.55; }
+.geo-follow { display: flex; align-items: center; gap: 6px; color: #a6adbd; font-size: 15px; }
+.geo-follow span { margin-right: 6px; }
+.geo-follow a {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px currentColor;
+  color: #e8eaf0;
+  opacity: 0.8;
+}
+.geo-follow a:hover { opacity: 1; }
+.geo-reel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.geo-reel .xs-card h3 { font-size: 17px; }
+.geo-note {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-content: start;
+  gap: 2px;
+}
+.geo-note p {
+  padding: 20px;
+  border: 1.5px dashed #3e4453;
+  color: #a6adbd;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.geo-note p + p { border-style: solid; border-color: #2c3242; }
+.geo-note b { display: block; margin-bottom: 4px; color: #f4f6fa; font-size: 17px; }
+.geo-note a { color: #8ab4f8; font-weight: 600; }
+.geo-foot { margin-top: 28px; padding-top: 16px; border-top: 1px solid #2c3242; }
+.geo .link-arrow { color: #8ab4f8; }
+
+@media (max-width: 1000px) {
+  .geo-reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .geo-reel {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--m) * -1);
+    padding: 6px var(--m) 10px;
+  }
+  .geo-reel > li { flex: 0 0 66%; scroll-snap-align: start; }
+}
+
 @media (max-width: 900px) {
   .xs-hero { grid-template-columns: minmax(0, 1fr); }
   .xs-story { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); }

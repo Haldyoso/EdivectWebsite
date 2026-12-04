@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import {
   absoluteUrl,
   examplesPath,
+  featuresPath,
   homePath,
   langs,
   privacyPath,
@@ -58,5 +59,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: alternatesFor(examplesPath),
   }));
 
-  return [...home, ...examples, ...legal];
+  const features = langs.map((lang) => ({
+    url: absoluteUrl(site.url, featuresPath(lang)),
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+    alternates: alternatesFor(featuresPath),
+  }));
+
+  return [...home, ...features, ...examples, ...legal];
 }

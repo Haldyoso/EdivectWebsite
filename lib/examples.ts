@@ -264,6 +264,15 @@ export interface ExamplesCopy {
   open: string;
   ctaTitle: string;
   getApp: string;
+  /** The Edivect Geometry band on the home page. */
+  home: {
+    title: string;
+    text: string;
+    all: string;
+    next: (n: number) => string;
+    nextText: string;
+    samplesText: string;
+  };
 }
 
 const copy: Record<Lang, ExamplesCopy> = {
@@ -302,6 +311,14 @@ const copy: Record<Lang, ExamplesCopy> = {
     open: "Open",
     ctaTitle: "Open a drawing and change it yourself",
     getApp: "Get Edivect – free for personal use",
+    home: {
+      title: "One construction a day. The drawing is yours.",
+      text: "Short videos on pure geometry and mechanical engineering. Every line, arc and dimension is a native Edivect object – open the drawing with Ctrl+O and change it.",
+      all: "All episodes and drawings",
+      next: (n) => `Nº ${n} is coming`,
+      nextText: "A new episode every day.",
+      samplesText: "PDF revision comparison as an HTML report, and more.",
+    },
   },
   sk: {
     title: "Príklady a výkresy",
@@ -338,6 +355,14 @@ const copy: Record<Lang, ExamplesCopy> = {
     open: "Otvoriť",
     ctaTitle: "Otvor výkres a uprav ho sám",
     getApp: "Stiahnuť Edivect – zadarmo na osobné použitie",
+    home: {
+      title: "Každý deň jedna konštrukcia. Výkres si stiahneš.",
+      text: "Krátke videá o čistej geometrii a strojárstve. Každá čiara, oblúk aj kóta je natívny objekt Edivectu – výkres otvoríš cez Ctrl+O a upravíš.",
+      all: "Všetky diely a výkresy",
+      next: (n) => `Nº ${n} už čoskoro`,
+      nextText: "Nový diel každý deň.",
+      samplesText: "Porovnanie revízií PDF ako HTML report a ďalšie.",
+    },
   },
   de: {
     title: "Beispiele & Zeichnungen",
@@ -374,6 +399,14 @@ const copy: Record<Lang, ExamplesCopy> = {
     open: "Öffnen",
     ctaTitle: "Zeichnung öffnen und selbst ändern",
     getApp: "Edivect holen – kostenlos für den privaten Gebrauch",
+    home: {
+      title: "Jeden Tag eine Konstruktion. Die Zeichnung gehört dir.",
+      text: "Kurze Videos über reine Geometrie und Maschinenbau. Jede Linie, jeder Bogen und jede Bemaßung ist ein natives Edivect-Objekt – Zeichnung mit Strg+O öffnen und ändern.",
+      all: "Alle Folgen und Zeichnungen",
+      next: (n) => `Nº ${n} kommt bald`,
+      nextText: "Jeden Tag eine neue Folge.",
+      samplesText: "PDF-Revisionsvergleich als HTML-Bericht und mehr.",
+    },
   },
 };
 

@@ -84,9 +84,14 @@ test("language switching preserves the equivalent page", async ({ page }) => {
 
 test("navigation, FAQ and legal download path work", async ({ page }) => {
   await page.goto(`${basePath}/`);
+  await expect(page.locator("#geometry")).toBeVisible();
   await page.locator("header").getByRole("link", { name: "Features" }).click();
-  await expect(page).toHaveURL(/#features$/);
-  await expect(page.locator("#features")).toBeVisible();
+  await expect(page).toHaveURL(/\/features$/);
+  await expect(page.locator("#compare")).toBeVisible();
+  await expect(page.locator("#shortcuts")).toBeVisible();
+
+  await page.locator("header").getByRole("link", { name: "FAQ" }).click();
+  await expect(page).toHaveURL(/#faq$/);
 
   const questions = page.locator("#faq button");
   await questions.nth(1).click();

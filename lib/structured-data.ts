@@ -38,12 +38,13 @@ export function softwareApplicationJsonLd(lang: Lang) {
 /**
  * FAQPage, one per locale. The questions and answers are the same strings the
  * accordion renders — Google requires the visible text and the markup to match,
- * so both read from `copy.faq.items` rather than from a second copy of the
- * wording maintained here.
+ * so the caller passes the very list its page renders (home page or
+ * /features) rather than a second copy of the wording maintained here.
  */
-export function faqPageJsonLd(lang: Lang) {
-  const copy = getCopy(lang);
-  const items = Object.values(copy.faq.items);
+export function faqPageJsonLd(
+  lang: Lang,
+  items: ReadonlyArray<{ question: string; answer: string }>,
+) {
 
   return {
     "@context": "https://schema.org",

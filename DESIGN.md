@@ -183,7 +183,10 @@ labels, sample note, keyboard help, wordmark label).
 
 ## Sections, in order
 
-The order follows the page's argument (`components/layout/landing.tsx`):
+The home page is short on purpose (`components/layout/landing.tsx`): the first
+screen and the download carry it, and everything a visitor may not need sits on
+`/features`. The bar links Features (`/features`), Examples (`/examples`) and
+FAQ (`/#faq`) on every page.
 
 1. **Hero:**
    - Desktop: the h1 as two sheets (the lead line on paper, the main line on the
@@ -191,31 +194,39 @@ The order follows the page's argument (`components/layout/landing.tsx`):
      below them; the stage, the sample note and the facts sheet sit in the
      right column.
    - Phone: h1, description, stage, notes, then the two channels.
-2. **Why Edivect:** four claims as large statements, each with its explanation.
-   Two-ended rows on desktop, two columns on tablets.
-3. **Features** (`#features`): five rows, each a statement beside a fragment.
-   Rows alternate sides, and fragment widths vary (wide, normal, narrow).
-4. **How it works** (`#how`): three sheets stepping down the page, in an `<ol>`.
-   The middle step is the slab.
-5. **Toolkit:** one full-width paper field with nine items in three columns,
-   without icons.
-6. **Compare** (`#compare`): a real table. The Edivect column is tinted with
-   the blue subtle token, and every mark carries a text label. It is a
-   focusable scroll region on narrow screens, with a hint line.
-7. **Shortcuts** (`#shortcuts`): two-ended rows (label, then key caps) in two
-   columns.
-8. **FAQ** (`#faq`): a sticky heading on the left and filled tiles on the right.
-9. **Download** (`#download`):
+2. **Why Edivect:** one band of four surface tiles (title and one sentence);
+   four columns from 1100px, two from 640px. The heading is screen-reader only.
+3. **Features** (`#features`): the three strongest of the five rows
+   (`homeShowcaseIds` in `lib/content/shared.ts`), each a statement beside a
+   fragment, then a link to `/features`.
+4. **Edivect Geometry** (`#geometry`, `components/sections/geometry-strip.tsx`):
+   a dark `.slab` band with the three newest episodes as paper cards (the same
+   cards and data as `/examples`), the channel icons, a dashed "next episode"
+   note and a sample-files note that fill the empty columns while fewer than
+   three episodes exist, and the link to `/examples`.
+5. **FAQ** (`#faq`): a sticky heading on the left and filled tiles on the right;
+   five questions (`homeFaqIds`). The FAQPage JSON-LD gets the same list.
+6. **Download** (`#download`):
    - Channels: Microsoft Store and Portable EXE on equal sheets with the same
      button. The Store sheet carries the Store version. The EXE sheet carries
      its version, size and SHA-256.
    - Licences: Personal and Commercial Trial, then the shared and expiry notes
      and the terms link.
    - Release data comes only from `lib/site.ts` and `lib/distribution.ts`.
-10. **Footer:**
-    - The live wordmark object, a slider (`role="slider"`) that resizes from
-      50% to 110% by dragging the orange handle or with the arrow keys.
-    - The blurb, two link columns, and the legal line.
+7. **Footer:**
+   - The live wordmark object, a slider (`role="slider"`) that resizes from
+     50% to 110% by dragging the orange handle or with the arrow keys.
+   - The blurb, two link columns, and the legal line.
+
+## Features page
+
+`/features` (`/sk/features`, `/de/features`; `components/layout/features-page.tsx`):
+title and intro, all five feature rows, the toolkit (one paper field, nine items
+in three columns), Compare (`#compare`, a real table with the Edivect column
+tinted and a text label on every mark), Shortcuts (`#shortcuts`), the technical
+questions (the FAQ items not on the home page, with their own FAQPage JSON-LD)
+and the same Download section. The "How it works" section
+(`components/sections/how-it-works.tsx`) is no longer shown.
 
 ## Examples page
 

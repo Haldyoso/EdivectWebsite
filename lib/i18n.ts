@@ -51,6 +51,10 @@ export function examplesPath(lang: Lang): string {
   return lang === defaultLang ? "/examples" : `/${lang}/examples`;
 }
 
+export function featuresPath(lang: Lang): string {
+  return lang === defaultLang ? "/features" : `/${lang}/features`;
+}
+
 export function termsPath(lang: Lang): string {
   return lang === defaultLang ? "/terms" : `/${lang}/terms`;
 }

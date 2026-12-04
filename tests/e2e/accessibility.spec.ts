@@ -7,6 +7,8 @@ import { expect, test } from "@playwright/test";
 const routes = [
   { name: "homepage", path: `${basePath}/` },
   { name: "FAQ", path: `${basePath}/#faq` },
+  { name: "Features", path: `${basePath}/features` },
+  { name: "Examples", path: `${basePath}/examples` },
   { name: "Privacy Policy", path: `${basePath}/privacy` },
   { name: "Terms of Use", path: `${basePath}/terms` },
 ] as const;

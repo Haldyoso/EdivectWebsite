@@ -189,6 +189,16 @@ export interface Copy {
     imageOfTotal: string;
   };
   nav: Record<NavId, string>;
+  /** The /features page: the whole toolkit, the comparison and the keys. */
+  featuresPage: {
+    title: string;
+    description: string;
+    intro: string;
+    back: string;
+    /** Link under the home page's three showcase items. */
+    more: string;
+    techFaq: string;
+  };
   hero: {
     badge: string;
     titleLead: string;
@@ -280,7 +290,7 @@ export interface Copy {
   };
 }
 
-export type NavId = "features" | "how" | "compare" | "faq";
+export type NavId = "features" | "examples" | "faq";
 
 export type DemoToolId = "select" | "arrow" | "line" | "rectangle" | "marker" | "dimension";
 export type DemoHintId = "select" | "line" | "rectangle" | "marker" | "dimension";

@@ -19,14 +19,14 @@ interface NavbarProps {
   /** Where each locale's equivalent of the current page lives. */
   langPaths: Record<Lang, string>;
   /**
-   * Section anchors only resolve on the landing page. Other pages get the
-   * chrome without them rather than a row of links that jump nowhere.
+   * True on the landing page: the logo scrolls back to the top and Download
+   * jumps to the section in place instead of loading the home page.
    */
   showSections?: boolean;
 }
 
 /**
- * A plain bar: wordmark, four section links, language, theme, one action.
+ * A plain bar: wordmark, three page links, language, theme, one action.
  * It is transparent over the hero and takes the page ground once the page
  * scrolls, so text never runs under it. No blur, no shadow.
  */
@@ -83,12 +83,11 @@ export function Navbar({
         <div className="flex-1" />
 
         <div className="topbar-links">
-          {showSections &&
-            nav.map((item) => (
-              <a key={item.href} href={item.href} className="navlink">
-                {item.label}
-              </a>
-            ))}
+          {nav.map((item) => (
+            <Link key={item.href} href={item.href} className="navlink">
+              {item.label}
+            </Link>
+          ))}
 
           <LanguageSwitcher current={lang} paths={langPaths} ui={ui} className="ml-2" />
           <ThemeToggle ui={ui} />
@@ -121,17 +120,16 @@ export function Navbar({
 
       {menuOpen && (
         <div id="mobile-menu" className="mobile-menu topbar-mobile">
-          {showSections &&
-            nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="navlink"
-              >
-                {item.label}
-              </a>
-            ))}
+          {nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMenuOpen(false)}
+              className="navlink"
+            >
+              {item.label}
+            </Link>
+          ))}
 
           <div className="mt-3 flex items-center justify-between">
             <span className="text-[15px] text-fg-muted">{ui.language}</span>

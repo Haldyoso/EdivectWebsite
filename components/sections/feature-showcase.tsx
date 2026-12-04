@@ -1,3 +1,6 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+
 import { Fragment } from "@/components/demo/fragments";
 import { Reveal } from "@/components/motion/reveal";
 import type { HeadingCopy, ShowcaseFeature, ShowcaseId } from "@/types";
@@ -19,11 +22,14 @@ export function FeatureShowcase({
   features,
   lang,
   sampleLabel,
+  more,
 }: {
   heading: HeadingCopy;
   features: ShowcaseFeature[];
   lang: string;
   sampleLabel: string;
+  /** A link under the list, used on the home page to point at /features. */
+  more?: { label: string; href: string };
 }) {
   return (
     <section id="features" aria-labelledby="features-title" className="section wrap">
@@ -54,6 +60,15 @@ export function FeatureShowcase({
           </article>
         ))}
       </div>
+
+      {more && (
+        <p className="features-more">
+          <Link href={more.href} className="link-arrow">
+            {more.label}
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        </p>
+      )}
     </section>
   );
 }

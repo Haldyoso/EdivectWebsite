@@ -87,9 +87,18 @@ export const sk: Copy = {
   },
   nav: {
     features: "Funkcie",
-    how: "Ako to funguje",
-    compare: "Porovnanie",
+    examples: "Príklady",
     faq: "Otázky",
+  },
+  featuresPage: {
+    title: "Funkcie",
+    description:
+      "Všetky anotačné nástroje Edivectu, porovnanie s nástrojmi na výstrižky a zákresy a klávesové skratky.",
+    intro:
+      "Celá výbava v jednom prenosnom EXE: čo ktorý nástroj robí, ako sa Edivect líši od bežných nástrojov na snímky obrazovky a klávesy, vďaka ktorým je rýchly.",
+    back: "Späť na úvodnú stránku",
+    more: "Všetky funkcie, porovnanie a skratky",
+    techFaq: "Technické otázky",
   },
   hero: {
     badge: "Prenosný · Windows 10 a 11 · Bez inštalácie",

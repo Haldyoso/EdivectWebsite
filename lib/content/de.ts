@@ -87,9 +87,18 @@ export const de: Copy = {
   },
   nav: {
     features: "Funktionen",
-    how: "So funktioniert’s",
-    compare: "Vergleich",
+    examples: "Beispiele",
     faq: "FAQ",
+  },
+  featuresPage: {
+    title: "Funktionen",
+    description:
+      "Alle Annotationswerkzeuge von Edivect, der Vergleich mit Snipping- und Markup-Tools und die Tastenkürzel.",
+    intro:
+      "Die ganze Ausstattung in einer portablen EXE: was jedes Werkzeug kann, wie sich Edivect von üblichen Screenshot-Tools unterscheidet und die Tasten, die es schnell machen.",
+    back: "Zurück zur Startseite",
+    more: "Alle Funktionen, Vergleich und Tastenkürzel",
+    techFaq: "Technische Fragen",
   },
   hero: {
     badge: "Portabel · Windows 10 & 11 · Ohne Installation",

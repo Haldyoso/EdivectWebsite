@@ -5,6 +5,7 @@ import {
   absoluteUrl,
   changelogPath,
   examplesPath,
+  featuresPath,
   homePath,
   langs,
   privacyPath,
@@ -166,6 +167,39 @@ export function examplesMetadata(lang: Lang): Metadata {
     alternates: {
       canonical: url,
       languages: languageAlternates(examplesPath),
+    },
+    openGraph: {
+      type: "website",
+      url,
+      siteName: site.name,
+      title,
+      description: copy.description,
+      locale: OG_LOCALES[lang],
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: copy.description,
+      images: [image],
+    },
+    robots: { index: true, follow: true },
+  };
+}
+
+export function featuresMetadata(lang: Lang): Metadata {
+  const copy = getCopy(lang).featuresPage;
+  const url = absoluteUrl(site.url, featuresPath(lang));
+  const title = `${copy.title} · ${site.name}`;
+  const image = { url: OG_IMAGES[lang], width: 1200, height: 630, alt: title };
+
+  return {
+    metadataBase: new URL(site.url),
+    title: copy.title,
+    description: copy.description,
+    alternates: {
+      canonical: url,
+      languages: languageAlternates(featuresPath),
     },
     openGraph: {
       type: "website",
