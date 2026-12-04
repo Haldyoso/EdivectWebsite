@@ -111,8 +111,8 @@ export const channels: Channel[] = [
   {
     id: "linkedin",
     name: "LinkedIn",
-    handle: "Martin Halus",
-    url: "https://www.linkedin.com/in/martinhalus/",
+    handle: "Edivect",
+    url: "https://www.linkedin.com/company/edivect/",
     text: {
       en: "The weekly compilation for engineers",
       sk: "Týždenná kompilácia pre inžinierov",
