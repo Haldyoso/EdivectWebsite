@@ -81,6 +81,22 @@ export const episodes: Episode[] = [
       de: "Das Reuleaux-Dreieck hat in jeder Richtung dieselbe Breite, dreht sich deshalb im Quadrat und berührt alle vier Seiten – eine Ecke überstreicht fast das ganze Quadrat.",
     },
   },
+  {
+    n: 3,
+    title: "How every letter on your screen is drawn",
+    category: "curves",
+    date: "2026-12-04",
+    stem: "edivect-geometry-03-bezier-curve",
+    kb: 204,
+    youtube: "https://www.youtube.com/shorts/9CFClzqQJ_g",
+    instagram: "https://www.instagram.com/p/Dgh1YYdx1BB/",
+    tiktok: "https://www.tiktok.com/@edivect/video/7715442700408884502",
+    summary: {
+      en: "Four points, three lines and one fraction t: de Casteljau's construction draws a cubic Bézier curve. Every letter in your fonts is a chain of them – this S is 38 curves.",
+      sk: "Štyri body, tri úsečky a jeden pomer t: de Casteljauova konštrukcia nakreslí kubickú Bézierovu krivku. Každé písmeno v tvojich fontoch je ich reťaz – toto S má 38 kriviek.",
+      de: "Vier Punkte, drei Strecken und ein Verhältnis t: Die Konstruktion von de Casteljau zeichnet eine kubische Bézierkurve. Jeder Buchstabe deiner Schriften ist eine Kette davon – dieses S besteht aus 38 Kurven.",
+    },
+  },
 ];
 
 export type ChannelId = "youtube" | "linkedin" | "instagram" | "tiktok";
